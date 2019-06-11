@@ -1,7 +1,6 @@
 # How does this all work?
 <img width="805" alt="overview" src="https://user-images.githubusercontent.com/36802364/59292662-caa32180-8c7d-11e9-9ff6-8167419996a6.PNG">
 
-
 This programme essentially takes in a user request from the client, and uses the input parameters such as the source URL to begin scraping pages on Wikipedia on the server-side. Once all the web scraping has been done, the programme then processes the data it has collected, filtering out unnecessary or repeated information. These data is then channeled back to the client in the form of JSON objects, which would be used to generate an interactive graph on the browser.
 
 ## Back-end
