@@ -32,6 +32,6 @@ Besides calling all the other dependent functions ```scrape()``` and ```proc_dat
 * Refer to the page FSDFASFAF for a more elaborate explanation on the various search settings offered and the following section [Scraping Data off Wikipedia](#scraping-data-off-wikipedia) for more details regarding the implementation of these 3 options.
 
 ## Scraping Data off Wikipedia 
-The recursive function ```scrape``` 
+The recursive function ```scrape``` takes in a URL, performs a HTTP request to that page and then parses and extracts data from the HTML document
 
 ## Processing all those Data
