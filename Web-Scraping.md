@@ -19,7 +19,6 @@ def generate_lists(self_url, currentLevel, max_level, isMobileBrowser, search_mo
     global SEARCH_MODE
     SEARCH_MODE = int(search_mode)
 
-    
     # clears list for each new request made
     del entryList[:]
 
