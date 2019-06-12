@@ -1,5 +1,12 @@
 Web scraping done by Wikipedia Graph Mapper is handled by the script ```process_link.py``` written in Python, and is powered by libraries such as Requests and Beautiful Soup. 
 
+## Table of Contents
+
+- [Receiving the Command](#receiving-the-command)
+- [Scraping Data off Wikipedia](#scraping-data-off-wikipedia)
+- [Installation](#installation)
+- [Full Documentation](#full-documentation)
+
 ## Receiving the Command
 Upon receiving a user request, the function ```generate_lists``` is first called to handle and process user input. 
 ```Python
