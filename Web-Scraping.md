@@ -15,6 +15,10 @@ def generate_lists(self_url, currentLevel, max_level, isMobileBrowser, search_mo
 
     global MAX_LEVEL
     MAX_LEVEL = int(max_level)
+
+    global SEARCH_MODE
+    SEARCH_MODE = int(search_mode)
+
     
     # clears list for each new request made
     del entryList[:]
@@ -24,9 +28,11 @@ def generate_lists(self_url, currentLevel, max_level, isMobileBrowser, search_mo
 ```
 > The line containing the function ```monkeypatch()``` should only be used when deploying the application on Google App Engine. Comment it out when testing on your development server as it might create other errors while running.
 
-Besides calling all the other dependent functions ```scrape``` and ```proc_data``` to actually carry out web scraping and data processing respectively, the ```generate_lists``` function also sets the user input maximum search depth ```max_level``` as a global variable to force the recursive function ```scrape``` to return prematurely upon arriving at the maximum search depth.
+Besides calling all the other dependent functions ```scrape()``` and ```proc_data()``` to actually carry out web scraping and data processing respectively, the ```generate_lists()``` function also sets the user input maximum search depth ```max_level``` as a global variable to force the recursive function ```scrape()``` to return prematurely upon arriving at the maximum search depth. Similarly, ```search_mode```, which indicates 1 of the 3 various search settings*, is also set as a global variable to make ```scrape()``` use the same hyperlink selection criteria for each page scraped.
+
+* Refer to the page FSDFASFAF and the following section [Scraping Data off Wikipedia](#scraping-data-off-wikipedia) for more details.
 
 ## Scraping Data off Wikipedia 
-fasdfsa
+The recursive function ```scrape``` 
 
 ## Processing all those Data
