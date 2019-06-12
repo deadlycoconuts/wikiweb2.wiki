@@ -32,7 +32,7 @@ Besides calling all the other dependent functions ```scrape()``` and ```proc_dat
 * Refer to the page FSDFASFAF for a more elaborate explanation on the various search settings offered and the following section [Scraping Data off Wikipedia](#scraping-data-off-wikipedia) for more details regarding the implementation of these 3 options.
 
 ## Scraping Data off Wikipedia 
-The recursive function ```scrape``` initially takes in a URL performs a HTTP request to that page. It then parses and extracts the relevant URLs from the HTML document, all while saving them into the list. Last but not least, it calls itself on the these URLs found and repeats the same process all over again, terminating only when the max search level has been attained:
+The recursive function ```scrape``` initially takes in a URL performs a HTTP request to that page. It then parses and extracts the relevant URLs from the HTML document, all while saving them into the list ```entryList```. Last but not least, it calls itself on the these URLs found and repeats the same process all over again, terminating only when the max search level has been attained:
 
 ```Python
 if currentLevel + 1 > MAX_LEVEL: # stops sending requests if spider is going to reach max crawl level
@@ -67,6 +67,7 @@ elif SEARCH_MODE == 3: # OPTION 3: Use this to search the entire page for hyperl
 ```
 
 Once this has been done, it's time to do some additional filtering of the ```Tag``` objects found. A simple Wikipedia paragraph can contain various types of non-relevant links such as those shown below:
+
 <img width="589" alt="capture" src="https://user-images.githubusercontent.com/36802364/59391369-5eefb000-8d74-11e9-9d1e-f5b4026b8744.PNG">
 
 So in order to filter random citation notes, Wikimedia files, and the like, each tag is parsed as a string and compared to certain list of special keywords. Tags containing these keywords, as well as repeats, will be removed. These tags are then saved as a dictionary and stored in the ```list``` object ```entryList```. In addition, the function ```scrape()``` is then once again (recursively) called on each legitimate tag found:
