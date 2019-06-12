@@ -9,7 +9,7 @@ Web scraping done by Wikipedia Graph Mapper is handled by the script ```process_
 ## Receiving the Command
 Upon receiving a user request, the function ```generate_lists``` is first called to handle and process user input. 
 ```Python
-def generate_lists(self_url, currentLevel, max_level, isMobileBrowser, search_mode):
+def generate_lists(self_url, max_level, isMobileBrowser, search_mode):
     # patches requests as it has compatibility issues with Google App Engine/ comment this out to test on development server
     requests_toolbelt.adapters.appengine.monkeypatch() 
 
@@ -22,7 +22,7 @@ def generate_lists(self_url, currentLevel, max_level, isMobileBrowser, search_mo
     # clears list for each new request made
     del entryList[:]
 
-    nodeList, linkList = proc_data(scrape(self_url, currentLevel), isMobileBrowser)
+    nodeList, linkList = proc_data(scrape(self_url, currentLevel = 0), isMobileBrowser)
     return nodeList, linkList
 ```
 > The line containing the function ```monkeypatch()``` should only be used when deploying the application on Google App Engine. Comment it out when testing on your development server as it might create other errors while running.
