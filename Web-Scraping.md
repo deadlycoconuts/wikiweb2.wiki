@@ -29,7 +29,7 @@ def generate_lists(self_url, max_level, isMobileBrowser, search_mode):
 
 Besides calling all the other dependent functions ```scrape()``` and ```proc_data()``` to actually carry out web scraping and data processing respectively, the ```generate_lists()``` function also sets the user input maximum search depth ```max_level``` as a global variable to force the recursive function ```scrape()``` to return prematurely upon arriving at the maximum search depth. Similarly, ```search_mode```, which indicates 1 of the 3 various search settings*, is also set as a global variable to make ```scrape()``` use the same hyperlink selection criteria for each page scraped.
 
-* Refer to the page FSDFASFAF and the following section [Scraping Data off Wikipedia](#scraping-data-off-wikipedia) for more details.
+* Refer to the page FSDFASFAF for a more elaborate explanation on the various search settings offered and the following section [Scraping Data off Wikipedia](#scraping-data-off-wikipedia) for more details regarding the implementation of these 3 options.
 
 ## Scraping Data off Wikipedia 
 The recursive function ```scrape``` 
