@@ -4,8 +4,7 @@ Web scraping done by Wikipedia Graph Mapper is handled by the script ```process_
 
 - [Receiving the Command](#receiving-the-command)
 - [Scraping Data off Wikipedia](#scraping-data-off-wikipedia)
-- [Installation](#installation)
-- [Full Documentation](#full-documentation)
+- [Processing all those Data](#processing-all-those-data)
 
 ## Receiving the Command
 Upon receiving a user request, the function ```generate_lists``` is first called to handle and process user input. 
@@ -29,3 +28,5 @@ Besides calling all the other dependent functions ```scrape``` and ```proc_data`
 
 ## Scraping Data off Wikipedia 
 fasdfsa
+
+## Processing all those Data
