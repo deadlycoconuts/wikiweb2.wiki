@@ -22,7 +22,7 @@ def generate_lists(self_url, currentLevel, max_level, isMobileBrowser, search_mo
     # clears list for each new request made
     del entryList[:]
 
-    nodeList, linkList = proc_data(scrape(self_url, currentLevel, search_mode), isMobileBrowser)
+    nodeList, linkList = proc_data(scrape(self_url, currentLevel), isMobileBrowser)
     return nodeList, linkList
 ```
 > The line containing the function ```monkeypatch()``` should only be used when deploying the application on Google App Engine. Comment it out when testing on your development server as it might create other errors while running.
