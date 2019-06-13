@@ -1,3 +1,5 @@
+<img width="671" alt="overview2" src="https://user-images.githubusercontent.com/36802364/59439972-7e2f2180-8df6-11e9-803a-220af79494ec.PNG">
+
 The backend of Wikipedia Web Mapper is powered by [Flask](http://flask.pocoo.org/) and [Jinja](http://jinja.pocoo.org/), and is handled mainly by the script ```main.py```. The front-end is on the other hand mainly managed by the templates ```search.html``` and ```result.html```, and ```style.css``` to provide basic styling. More details on the graph creation is provided under the [Graph Creation](https://github.com/DeadlyCoconuts/wikiweb2/wiki/Graph-Creation) section
 
 ## Table of Contents
