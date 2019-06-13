@@ -1,5 +1,5 @@
 - [Home](Home)
 - [Overview](Overview)
 - [Web Scraping](Web-Scraping)
-- [Application Backend](Application-Backend)
+- [Web and Browser Stuff](Web-and-Browser-Stuff)
 - [Graph Creation](Graph-Creation)
