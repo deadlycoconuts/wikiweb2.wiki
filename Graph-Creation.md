@@ -2,9 +2,9 @@ The application uses the Javascript library [D3.js](https://d3js.org/) to create
 
 ## Table of Contents
 
-- [Creation of Nodes, Labels and Edges](#Creation-of-Nodes,-Labels-and-Edges)
-- [Scraping Data off Wikipedia](#scraping-data-off-wikipedia)
-- [Processing all those Data](#processing-all-those-data)
+- [Creation of Nodes, Labels and Edges](#Creation-of-Nodes-Labels-and-Edges)
+- [Drag and Drop](#Drag-and-Drop)
+- [Removal of Non-Neighbour Nodes](#Removal-of-Non-Neighbour-Nodes)
 
 ## Creation of Nodes, Labels and Edges
 To begin with any graph, we would need some nodes, labels and edges (the text that accompany the nodes). This is easily done using the data objects ```nodeList``` and ```linkList``` that we have derived earlier. Note that in ```script.js```, these 2 lists are named as ```nodes``` and ```links```.
@@ -86,8 +86,92 @@ const linkEnter = linkElements
 linkElements = linkEnter.merge(linkElements);
 ```
 ## Drag and Drop
-The 
+The graph created includes a drag and drop feature which allows the simulation to continuously run even when the node selected is being dragged. 
+```Javascript
+var dragDrop = d3.drag()
+    .on('start', node => {
+        node.fx = node.x;
+        node.fy = node.y;
+    })
+    .on('drag', node => {
+        simulation.alphaTarget(0.2).restart();
+        node.fx = d3.event.x;
+        node.fy = d3.event.y;
+    })
+    .on('end', node => {
+        if (!d3.event.active) {
+            simulation.alphaTarget(0)
+        }
+        node.fx = null;
+        node.fy = null;
+    })
+```
 ## Simulation
+### Force Simulation
+In order to create a force to simulate the repulsive and attractive forces between the nodes, we'll use the D3 method ```forceSimulation()``` and add additional forces to it:
+```Javascript
+var simulation = d3
+    .forceSimulation() // creates force simulation instance
+    .force('charge', d3.forceManyBody().strength(-120)) // creates repulsive effects between nodes
+    .force('center', d3.forceCenter(width/2, height/2)); // creates automatic re-centering effects
 
-## 
+simulation.force('link', d3.forceLink() // adds link force to simulation
+    .id(link => link.id)
+    .strength(link => link.strength));
+```
+
+### Object Boundaries
+As the simulation runs, the nodes, edges and labels all move around freely on the browser window. However, in certain cases you may wish to restrict the movement of the nodes to be **solely within the window** to prevent the nodes from flying off-screen. Doing so however might **create overcrowding on the screen** should there be too many nodes in the graph. This can be accomplished by commenting out the relevant portions of the function call:
+```Javascript
+simulation.nodes(nodes).on('tick', () => {
+    /*
+    // Use this to prevent nodes from flying out of bounds
+    nodeElements
+        .attr("cx", node => Math.max(radius, Math.min(width - radius, node.x))) 
+        .attr("cy", node => Math.max(radius, Math.min(height - radius, node.y)));
+    */
+    // Use this to let nodes fly around freely
+    nodeElements
+        .attr("cx", node => node.x) 
+        .attr("cy", node => node.y);
+    textElements
+        .attr("x", node => node.x)
+        .attr("y", node => node.y);
+    linkElements
+        .attr('x1', link => link.source.x)
+        .attr('y1', link => link.source.y)
+        .attr('x2', link => link.target.x)
+        .attr('y2', link => link.target.y);
+    });
+
+    simulation.force('link').links(links);
+    simulation.alphaTarget(0.2).restart();
+}
+```
+
+### Removal of Non-Neighbour Nodes
+To show only the neighbours of the node selected by the user `selectedNode`, we need to remove all the non-neighbours of the newly selected node from our initial `nodes` list and add to this list all of `selectedNode`'s neighbours:
+```Javascript
+function updateData(selectedNode) {
+    const neighbors = getNeighbors(selectedNode);
+
+    const newNodes = baseNodes.filter(node => {
+        return neighbors.indexOf(node.id) > -1 || node.level === 1 // filter out nodes that are not neighbors; keeps neighboring nodes
+    })
+
+    const difference = {
+        // to be removed
+        removed: nodes.filter(node => newNodes.indexOf(node) === -1), // filter out non-new neighbor nodes -> to be removed
+        // to be added
+        added: newNodes.filter(node => nodes.indexOf(node) === -1) // filter out new neighboring nodes that are not currently present
+    }
+
+    difference.removed.forEach(node => nodes.splice(nodes.indexOf(node), 1));
+    difference.added.forEach(node => nodes.push(node));
+
+    links = baseLinks.filter(link => {
+        return link.target.id === selectedNode.id || link.source.id === selectedNode.id
+    })
+}
+```
 
