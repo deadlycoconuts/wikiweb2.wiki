@@ -2,7 +2,7 @@ The application uses the Javascript library [D3.js](https://d3js.org/) to create
 
 ## Table of Contents
 
-- [Receiving the Command](#receiving-the-command)
+- [Creation of Nodes, Labels and Edges](#Creation-of-Nodes,-Labels-and-Edges)
 - [Scraping Data off Wikipedia](#scraping-data-off-wikipedia)
 - [Processing all those Data](#processing-all-those-data)
 
@@ -86,8 +86,7 @@ const linkEnter = linkElements
 linkElements = linkEnter.merge(linkElements);
 ```
 ## Drag and Drop
-
-
+The 
 ## Simulation
 
 ## 
