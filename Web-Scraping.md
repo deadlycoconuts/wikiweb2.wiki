@@ -135,7 +135,7 @@ for data in entryList:
 ```
 As can be seen, a uniform strength is used to pack nodes closer to one another on a mobile browser, whereas a decreasing function with respect to node level is used to define ```strength``` on a regular browser.
 
-Last but not least, the function returns both ```nodeList``` and ```LinkList```:
+Last but not least, the function returns both ```nodeList``` and ```LinkList```, which will then be used to generate the graph on the client-side:
 ```Python
 return nodeList, linkList
 ```
