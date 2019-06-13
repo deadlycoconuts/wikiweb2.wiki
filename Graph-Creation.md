@@ -1,3 +1,5 @@
+<img width="670" alt="frontend" src="https://user-images.githubusercontent.com/36802364/59440307-06152b80-8df7-11e9-813e-16ccaa06ff77.PNG">
+
 The application uses the Javascript library [D3.js](https://d3js.org/) to create an interactive [force-directed graph](https://en.wikipedia.org/wiki/Force-directed_graph_drawing). The graph is defined by the list of nodes and edges ```nodeList``` and ```linkList``` that we have derived earlier from [Web Scraping](https://github.com/DeadlyCoconuts/wikiweb2/wiki/Web-Scraping). 
 
 ## Table of Contents
