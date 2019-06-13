@@ -32,8 +32,9 @@ Besides calling all the other dependent functions ```scrape()``` and ```proc_dat
 * Refer to the page FSDFASFAF for a more elaborate explanation on the various search settings offered and the following section [Scraping Data off Wikipedia](#scraping-data-off-wikipedia) for more details regarding the implementation of these 3 options.
 
 ## Scraping Data off Wikipedia 
-The recursive function ```scrape``` initially takes in a URL performs a HTTP request to that page. It then parses and extracts the relevant URLs from the HTML document, all while saving them into the list ```entryList```. Last but not least, it calls itself on the these URLs found and repeats the same process all over again, terminating only when the max search level has been attained:
+The recursive function ```scrape``` initially takes in a URL performs a HTTP request to that page. It then parses and extracts the relevant URLs from the HTML document, all while saving them into the list ```entryList```. 
 
+Last but not least, it calls itself on the these URLs found and repeats the same process all over again, terminating only when the max search level has been attained:
 ```Python
 if currentLevel + 1 > MAX_LEVEL: # stops sending requests if spider is going to reach max crawl level
     return
@@ -71,7 +72,6 @@ Once this has been done, it's time to do some additional filtering of the ```Tag
 <img width="589" alt="capture" src="https://user-images.githubusercontent.com/36802364/59391369-5eefb000-8d74-11e9-9d1e-f5b4026b8744.PNG">
 
 So in order to filter random citation notes, Wikimedia files, and the like, each tag is parsed as a string and compared to certain list of special keywords. Tags containing these keywords, as well as repeats, will be removed. These tags are then saved as a dictionary and stored in the ```list``` object ```entryList```. In addition, the function ```scrape()``` is then once again (recursively) called on each legitimate tag found:
-
 ```Python
 # cleans up list of hyperlinks; retains only relevant links
 listLinks = [] # stores the name and url of each hyperlink found
@@ -91,4 +91,51 @@ Last but not least, after having all its recursion branches terminated, the ```s
 ```Python
 return entryList
 ```
+
 ## Processing all those Data
+The ```entryList``` list returned is then passed into the function ```proc_data()```, which processes the data contained within into 2 lists ```nodeList``` and ```linkLists```, which represent respectively the nodes and links(edges) that would be built in the graph.
+
+To create a list of nodes representing all the Wikipedia pages found, all unique URLs found in ```entryList``` are added to an intermediate list ```urls```:
+```Python
+# creates a list to store unique urls found
+urls = list(set([ data['self_url'] for data in entryList ])) # removes URL duplicates from self_urls
+urls.extend(list(set([ data['ext_url'] for data in entryList ]))) # adds other URLs branches to list
+``` 
+
+Each url in ```urls``` is then saved in ```nodeList``` as a dictionary object containing the url as a unique identifier ```id```, with the page title as ```label``` and the search depth where the page was first found as ```level```, 0 being the source, 1 being its neighbours, and so on...: 
+
+```Python
+nodeList = [] # to store nodes
+for url in urls:
+    for data in entryList:
+        if url == data["self_url"]:
+            entry = {"id": url, "label": data["self_title"], "level": data["current_level"] - 1}
+            if entry not in nodeList:
+                nodeList.append(entry)
+            break
+        elif url == data["ext_url"]:
+            entry = {"id": url, "label": data["ext_title"], "level": data["current_level"]}
+            if entry not in nodeList:
+                nodeList.append(entry)
+            break
+```
+
+The next step then involves filling up ```linkList``` with the necessary data needed to define the edges of the graph. This is easier than the previous step as we would only need to extract data from ```entryList``` without having any need for further filtering. `
+
+However, there is an additional step which requires us to define the ```strength``` of each edge, which roughly represents the attractive force between the target and the source of the link. In other words, the higher the value, the closer the two nodes are likely to be. Two different ways of defining this ```strength``` value have been implemented - one which is used when the user accesses the application via a mobile browser and the other when accessed via normal web browser:
+```Python
+linkList = [] # to store links
+for data in entryList:
+    if isMobileBrowser:
+        strength = 0.6
+    else:
+        # strength formula 
+        strength = 0.8 - 0.4*data["current_level"]/MAX_LEVEL
+    linkList.append({"target": data["self_url"], "source": data["ext_url"], "strength": strength})
+```
+As can be seen, a uniform strength is used to pack nodes closer to one another on a mobile browser, whereas a decreasing function with respect to node level is used to define ```strength``` on a regular browser.
+
+Last but not least, the function returns both ```nodeList``` and ```LinkList```:
+```Python
+return nodeList, linkList
+```
