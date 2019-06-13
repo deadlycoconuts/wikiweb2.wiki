@@ -2,4 +2,4 @@
 - [Overview](#Overview)
 - [Web Scraping](#Web-Scraping)
 - [Application Backend](#Application-Backend)
-- [Graph Creation](#Graph-Creation
+- [Graph Creation](#Graph-Creation)
