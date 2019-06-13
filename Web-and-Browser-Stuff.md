@@ -1,10 +1,10 @@
-The backend of Wikipedia Web Mapper is powered by [Flask](http://flask.pocoo.org/) and [Jinja](http://jinja.pocoo.org/), and is handled mainly by the script ```main.py```.
+The backend of Wikipedia Web Mapper is powered by [Flask](http://flask.pocoo.org/) and [Jinja](http://jinja.pocoo.org/), and is handled mainly by the script ```main.py```. The front-end is on the other hand mainly managed by the templates ```search.html``` and ```result.html```, and ```style.css``` to provide basic styling. More details on the graph creation is provided under the [Graph Creation](https://github.com/DeadlyCoconuts/wikiweb2/wiki/Graph-Creation) section
 
 ## Table of Contents
 
-- [Receiving the Command](#receiving-the-command)
-- [Scraping Data off Wikipedia](#scraping-data-off-wikipedia)
-- [Processing all those Data](#processing-all-those-data)
+- [The Main Page](#the-main-page)
+- [The Results Page](#the-results-page)
+- [Some Basic Styling)(#some-basic-styling)
 
 ## The Main Page
 Nothing too complicated here; the function ```render_template()``` in ```index()``` simply gets called to display the ```search.html``` template. The 3 search options are also passed into the function to be displayed on the template as a list of strings:
@@ -80,4 +80,22 @@ if source_url: # to edit throw error/exception
 Last but not least, both the list of nodes and edges ```nodeList``` and ```linkList``` get passed into the HTML template ```result.html```:
 ```Python
 return render_template("result.html", nodeList = nodeList, linkList = linkList)
-````
+```
+
+What then happens on ```result.html``` is really minor because most of the page is really just defined in the Javascript file ```script.js```. However, there are still some things that ought to be noted:
+
+Since [D3.js](https://d3js.org/) will be used to create our graph, the client needs to have a local copy of the library for the ```script.js``` to function. This will be taken care of by loading the library directly from the internet (this means that this application will **fail to work** even on your development server if you have **no access to the internet**): 
+```HTML
+<script src="https://d3js.org/d3.v4.min.js"></script>
+```
+
+Just before loading the ```script.js``` to create our graph, we'll need to retrieve the ```nodeList``` and ```linkList``` objects that we have created previously in ```main.py```. This is easy with the use of Jinja expressions in ```result.html```. All that's left to do after that is to load ```script.js```:
+```HTML
+<script>
+    var baseNodes = {{ nodeList | tojson }};
+    var baseLinks = {{ linkList | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+```
+
+## Some Basic Styling
