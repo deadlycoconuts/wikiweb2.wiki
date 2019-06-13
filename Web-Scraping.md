@@ -1,3 +1,5 @@
+<img width="669" alt="backend" src="https://user-images.githubusercontent.com/36802364/59440218-e0882200-8df6-11e9-9b11-c99235879db0.PNG">
+
 Web scraping done by Wikipedia Graph Mapper is handled by the script ```process_link.py``` written in Python, and is powered by libraries such as [Requests](https://2.python-requests.org/en/master/) and [BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/). 
 
 ## Table of Contents
