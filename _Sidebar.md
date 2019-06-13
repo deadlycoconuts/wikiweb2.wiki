@@ -1,5 +1,5 @@
-- [Home](#Home)
-- [Overview](#Overview)
+- [Home](/Home)
+- [Overview](Overview)
 - [Web Scraping](#Web-Scraping)
 - [Application Backend](#Application-Backend)
 - [Graph Creation](#Graph-Creation)
