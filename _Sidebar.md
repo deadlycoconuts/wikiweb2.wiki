@@ -3,4 +3,4 @@
 - [Web Scraping](Web-Scraping)
 - [Web and Browser Stuff](Web-and-Browser-Stuff)
 - [Graph Creation](Graph-Creation)
-- [[BETA] Nodes with Images](BETA]-Nodes-with-Images)
+- [[BETA] Nodes with Images]([BETA]-Nodes-with-Images)
