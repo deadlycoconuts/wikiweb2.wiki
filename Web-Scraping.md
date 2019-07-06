@@ -122,7 +122,7 @@ for url in urls:
             break
 ```
 
-The next step then involves filling up ```linkList``` with the necessary data needed to define the edges of the graph. This is easier than the previous step as we would only need to extract data from ```entryList``` without having any need for further filtering. `
+The next step then involves filling up ```linkList``` with the necessary data needed to define the edges of the graph. This is easier than the previous step as we would only need to extract data from ```entryList``` without having any need for further filtering.
 
 However, there is an additional step which requires us to define the ```strength``` of each edge, which roughly represents the attractive force between the target and the source of the link. In other words, the higher the value, the closer the two nodes are likely to be. Two different ways of defining this ```strength``` value have been implemented - one which is used when the user accesses the application via a mobile browser and the other when accessed via normal web browser:
 ```Python
@@ -137,7 +137,7 @@ for data in entryList:
 ```
 As can be seen, a uniform strength is used to pack nodes closer to one another on a mobile browser, whereas a decreasing function with respect to node level is used to define ```strength``` on a regular browser.
 
-Last but not least, the function returns both ```nodeList``` and ```LinkList```, which will then be used to generate the graph on the client-side:
+Last but not least, the function returns both ```nodeList``` and ```linkList```, which will then be used to generate the graph on the client-side:
 ```Python
 return nodeList, linkList
 ```
